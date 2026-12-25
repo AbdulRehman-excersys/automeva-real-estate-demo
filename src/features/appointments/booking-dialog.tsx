@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { addBusinessDays } from "@/domain/calendar";
+import { needsAgreement } from "@/domain/deals";
 import { slotsFor } from "@/domain/scheduling";
 import { cn } from "@/lib/cn";
 import { formatDateTime, formatPrice, formatTime, toDateInput } from "@/lib/format";
 import { bookViewing } from "@/services/appointments";
+import { signAgreement } from "@/services/deals";
 import { useDemoStore } from "@/store/demo-store";
 import { useUiStore, type BookingPrefill } from "@/store/ui-store";
 import { BookingConfirmation } from "./booking-confirmation";
@@ -73,7 +75,13 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
       notes: "",
     },
   });
-  const [agentId, date, startsAt] = useWatch({ control, name: ["agentId", "date", "startsAt"] });
+  const [leadId, propertyId, agentId, date, startsAt] = useWatch({
+    control,
+    name: ["leadId", "propertyId", "agentId", "date", "startsAt"],
+  });
+  const lead = db.leads.find((l) => l.id === leadId);
+  const property = db.properties.find((p) => p.id === propertyId);
+  const unsigned = Boolean(lead && property && needsAgreement(lead, property));
   const [booked, setBooked] = useState<BookingValues | null>(null);
   const slots = slotsFor(date, agentId, db.appointments, new Date());
   const clearSlot = () => resetField("startsAt");
@@ -131,6 +139,28 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
           ))}
         </Select>
       </Field>
+      {lead && property?.listing === "sale" && (
+        <div
+          className={cn(
+            "rounded-panel border p-3",
+            unsigned ? "border-warning" : "border-line bg-sunken",
+          )}
+        >
+          <p className="font-bold">
+            {unsigned ? "Buyer agreement not signed" : "Buyer agreement signed"}
+          </p>
+          {unsigned && (
+            <>
+              <p className="text-muted mb-2 text-[13px]">
+                A written agreement is needed before showing a home to a buyer.
+              </p>
+              <Button onClick={() => apply((d, ctx) => signAgreement(d, lead.id, ctx))}>
+                Send and sign (simulated)
+              </Button>
+            </>
+          )}
+        </div>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Agent" error={errors.agentId?.message}>
           <Select {...register("agentId", { onChange: clearSlot })}>
@@ -190,7 +220,7 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
       </Field>
       <div className="flex justify-end gap-2 pt-1">
         <Button onClick={onDone}>Cancel</Button>
-        <Button type="submit" variant="primary">
+        <Button type="submit" variant="primary" disabled={unsigned}>
           Confirm viewing
         </Button>
       </div>

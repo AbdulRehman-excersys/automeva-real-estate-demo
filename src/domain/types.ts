@@ -65,7 +65,16 @@ export interface Qualification {
   timelineMonths?: number;
 }
 
+export const DEAL_STAGES = ["offer", "contract", "deposit", "closing", "paid"] as const;
+export type DealStage = (typeof DEAL_STAGES)[number];
+
 export interface Lead {
+  /** When the person agreed to receive text messages. Absent if never recorded. */
+  smsConsentAt?: Timestamp;
+  /** When the written buyer agreement was signed. Not used for renters. */
+  agreementSignedAt?: Timestamp;
+  /** Present once an offer or rental application is being tracked. */
+  deal?: { stage: DealStage; updatedAt: Timestamp };
   id: string;
   name: string;
   email: string;

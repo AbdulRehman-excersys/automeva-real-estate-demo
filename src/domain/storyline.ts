@@ -11,13 +11,13 @@ export interface StoryStep {
 }
 
 const HINTS: Record<string, string> = {
-  inquiry: "A buyer asks about a listing on the website, possibly outside office hours.",
+  inquiry: "A buyer asks about a listing on the website and agrees to receive text messages.",
   listed: "The inquiry is already a lead. Nobody had to type it in.",
   reply: "The assistant answers straight away and says it is a virtual assistant.",
   details: "Choose Jordan's replies and watch each answer get captured.",
   qualified: "Qualification follows clear rules, and every verdict shows its reasons.",
   invite: "Only qualified buyers are invited, so agents spend time where it counts.",
-  book: "An agent picks a free slot. Taken and past times cannot be booked.",
+  book: "The buyer signs the agreement first, then the agent picks a free slot.",
   status: "Status, owner and follow-up updated without extra data entry.",
   timeline: "Every step is on record for whoever picks up the lead next.",
   dashboard: "The manager sees the new viewing in the overview.",

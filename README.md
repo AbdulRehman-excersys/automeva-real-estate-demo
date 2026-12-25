@@ -39,7 +39,7 @@ Before recording: use a 1366×768 or larger window, open the account menu → **
 2. **Overview**: the journey from inquiry to viewing, then "Needs your attention".
 3. **Simulate new inquiry**. Jordan Ellis asks about Juniper Court and the assistant's reply arrives.
 4. Click Jordan's replies (or **Auto-play**). The stage tracker and **Qualification** panel fill in.
-5. **Schedule viewing** → pick a time → **Confirm viewing**. The confirmation lists what was updated.
+5. **Schedule viewing** → **Send and sign (simulated)** → pick a time → **Confirm viewing**. The confirmation lists what was updated.
 6. **View lead record**, then **Show the overview** from the guide bar.
 
 After booking, open the lead: **Other homes within budget** and **After the viewing, how did it go?**
@@ -48,6 +48,9 @@ show what happens next. Choosing **Wants to make an offer** moves the lead to Ne
 The guide bar can be closed at any time and reopened with **Guided demo** in the top bar.
 **Ctrl K** (⌘K on a Mac) searches records and jumps to screens. To show that the rules are real,
 choose "Around $500,000" or "about a year": the lead moves to Nurturing with the reason shown.
+
+See `presenter-notes.md` for the full path through deal and payment tracking and answers to likely
+questions.
 
 ## Architecture
 

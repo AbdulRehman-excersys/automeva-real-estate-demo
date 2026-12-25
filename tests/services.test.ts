@@ -4,6 +4,8 @@ import type { Database } from "@/domain/types";
 import { slotsFor } from "@/domain/scheduling";
 import { bookViewing } from "@/services/appointments";
 import { testRun } from "@/services/automations";
+import { commissionSummary } from "@/domain/deals";
+import { advanceDeal, signAgreement } from "@/services/deals";
 import { reply, startInquiry } from "@/services/conversation";
 import { addNote, changeStatus, sendFollowUp } from "@/services/leads";
 import { context, NOW, seed } from "./fixtures";
@@ -16,7 +18,7 @@ const book = (db: Database) => {
     (s) => s.available,
   )!;
   return bookViewing(
-    db,
+    signAgreement(db, "lead-demo", context()),
     {
       leadId: "lead-demo",
       propertyId: "prop-juniper",
@@ -69,7 +71,7 @@ describe("booking", () => {
   it("rejects a slot that has just been taken", () => {
     const db = book(startInquiry(seed(), context()));
     const taken = db.appointments.at(-1)!;
-    expect(() => bookViewing(db, { ...taken, leadId: "lead-001" }, context())).toThrow(
+    expect(() => bookViewing(db, { ...taken, leadId: "lead-007" }, context())).toThrow(
       /no longer available/,
     );
   });
@@ -103,5 +105,31 @@ describe("lead actions", () => {
     const after = testRun(before, "crm-update", context());
     expect(after.runs).toHaveLength(before.runs.length + 1);
     expect(after.leads).toBe(before.leads);
+  });
+});
+
+describe("agreement and deal tracking", () => {
+  const ctx = context();
+
+  it("blocks a buyer viewing until the agreement is signed", () => {
+    const db = startInquiry(seed(), context());
+    const input = {
+      leadId: "lead-demo",
+      propertyId: "prop-juniper",
+      agentId: "agent-sofia",
+      startsAt: "2026-03-12T10:00:00.000Z",
+      notes: "",
+    };
+    expect(() => bookViewing(db, input, ctx)).toThrow(/agreement/);
+  });
+
+  it("walks a deal from offer to commission and then stops", () => {
+    let db = signAgreement(startInquiry(seed(), context()), "lead-demo", ctx);
+    for (let i = 0; i < 5; i++) db = advanceDeal(db, "lead-demo", ctx);
+    expect(demoLead(db).deal?.stage).toBe("paid");
+    expect(demoLead(db).status).toBe("won");
+    expect(db.properties.find((p) => p.id === "prop-juniper")?.status).toBe("sold");
+    expect(advanceDeal(db, "lead-demo", ctx)).toBe(db);
+    expect(commissionSummary(db).received).toBeGreaterThan(commissionSummary(seed()).received);
   });
 });

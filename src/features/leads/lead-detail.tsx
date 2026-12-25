@@ -20,6 +20,7 @@ import { useDemoStore } from "@/store/demo-store";
 import { useUiStore } from "@/store/ui-store";
 import { ActivityTimeline, byNewest } from "./activity-timeline";
 import { MatchingHomes } from "./matching-homes";
+import { DealPanel } from "./deal-panel";
 import { FollowUpDialog } from "./follow-up-dialog";
 import { NoteForm } from "./note-form";
 import { StageRail } from "./stage-rail";
@@ -86,6 +87,15 @@ export function LeadDetail({ leadId }: { leadId: string }) {
         : "Not known yet",
     ],
     ["Financing", q.financing ? "Pre-approved (buyer said)" : "Not known yet"],
+    ["Texting", lead.smsConsentAt ? `Agreed, ${formatDate(lead.smsConsentAt)}` : "No consent"],
+    ...(property.listing === "sale"
+      ? ([
+          [
+            "Agreement",
+            lead.agreementSignedAt ? `Signed, ${formatDate(lead.agreementSignedAt)}` : "Not signed",
+          ],
+        ] as [string, React.ReactNode][])
+      : []),
     ["Created", formatDate(lead.createdAt)],
   ];
 
@@ -164,7 +174,7 @@ export function LeadDetail({ leadId }: { leadId: string }) {
             <PanelHeader title="Profile" />
             <dl className="space-y-2.5 p-4">
               {facts.map(([label, value]) => (
-                <div key={label} className="grid grid-cols-[76px_1fr] gap-2">
+                <div key={label} className="grid grid-cols-[84px_1fr] gap-2">
                   <dt className="text-muted">{label}</dt>
                   <dd className="min-w-0 font-semibold">{value}</dd>
                 </div>
@@ -240,6 +250,7 @@ export function LeadDetail({ leadId }: { leadId: string }) {
         </Panel>
 
         <div className="space-y-4 lg:col-start-2 2xl:col-start-3 2xl:row-start-1">
+          <DealPanel lead={lead} property={property} />
           <QualificationSheet lead={lead} property={property} messages={messages} />
           <MatchingHomes lead={lead} />
           <Panel>

@@ -1,4 +1,5 @@
 import { slotsFor } from "@/domain/scheduling";
+import { needsAgreement } from "@/domain/deals";
 import { OUTCOMES } from "@/domain/labels";
 import type { AppointmentStatus, Database, ViewingOutcome } from "@/domain/types";
 import { formatDateTime, toDateInput } from "@/lib/format";
@@ -28,6 +29,9 @@ export function bookViewing(db: Database, input: BookingInput, ctx: Context): Da
   const property = findProperty(db, input.propertyId);
   const agent = findAgent(db, input.agentId);
   if (!agent) throw new Error("Choose an agent.");
+  if (needsAgreement(lead, property)) {
+    throw new Error("The written buyer agreement must be signed before a viewing.");
+  }
   const slot = slotsFor(
     toDateInput(new Date(input.startsAt)),
     agent.id,

@@ -32,6 +32,11 @@ export function FollowUpDialog({ leadId, onClose }: { leadId: string; onClose: (
         </>
       }
     >
+      {!lead.smsConsentAt && (
+        <p role="note" className="rounded-panel border-warning mb-3 border p-3 font-semibold">
+          No text consent recorded. Use email or a phone call, not an automated text.
+        </p>
+      )}
       <p className="rounded-panel bg-sunken p-3">{followUpMessage(db, leadId)}</p>
       <p className="text-muted mt-3 text-[13px]">
         The next follow-up is scheduled {db.settings.followUpDays} days from now.

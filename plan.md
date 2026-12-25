@@ -190,6 +190,12 @@ screen reader, or on physical devices.
 - [x] Viewing feedback (offer, deciding, not a fit), matching homes, reminder entry, financing note.
 - Saved demo data moved to version 2, so older browser data is replaced with fresh sample data.
 
+### Phase 8: what a presenter gets asked
+- [x] Written buyer agreement required before a sale viewing (simulated signing).
+- [x] Text consent recorded per lead; follow-up warns when there is none.
+- [x] Deal tracker from offer or application to fee received. Tracking only, no payments.
+- [x] Expected and received commission on the overview; `presenter-notes.md`.
+
 ## 23. Acceptance criteria for each phase
 1. Plan covers all 24 sections; no unrelated file touched.
 2. Strict TypeScript builds; shell and primitives render at all widths.

@@ -6,6 +6,7 @@ import type {
   AutomationId,
   AutomationRun,
   Database,
+  DealStage,
   Lead,
   LeadSource,
   LeadStatus,
@@ -210,6 +211,28 @@ export function createSeed(now: Date): Database {
     );
     activity(a.leadId, "appointment", "Viewing booked", bookedAt, "Automation");
     run("booking-confirmation", a.leadId, bookedAt, `Confirmation sent to ${lead.name}`);
+  }
+
+  // Compliance and deal records that follow from each sample lead's history.
+  const DEALS: Record<string, DealStage> = {
+    "Omar Haddad": "contract",
+    "Julian Park": "offer",
+    "Mateo Silva": "paid",
+    "Nadia Karim": "paid",
+    "Sienna Clarke": "paid",
+    "Leah Goldberg": "paid",
+  };
+  for (const lead of leads) {
+    const property = PROPERTIES.find((p) => p.id === lead.propertyId)!;
+    if (lead.source !== "Zillow" && lead.source !== "Realtor.com") {
+      lead.smsConsentAt = lead.createdAt;
+    }
+    const stage = DEALS[lead.name];
+    if (stage) lead.deal = { stage, updatedAt: lead.lastActivityAt };
+    const toured =
+      ["viewing", "negotiating", "won"].includes(lead.status) ||
+      appointments.some((a) => a.leadId === lead.id);
+    if (toured && property.listing === "sale") lead.agreementSignedAt = lead.createdAt;
   }
 
   const note = (name: string, body: string, author: string, n: number): Note => ({

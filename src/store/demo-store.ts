@@ -62,8 +62,8 @@ export const useDemoStore = create<DemoState>()(
     }),
     {
       name: STORAGE_KEY,
-      version: 2,
-      // Saved data from the illustration version is replaced with fresh sample data.
+      version: 3,
+      // Saved data from an earlier version is replaced with fresh sample data.
       migrate: () => ({ db: createSeed(new Date()) }),
       storage: safeStorage<Persisted>(isPersisted),
       partialize: ({ db }) => ({ db }),

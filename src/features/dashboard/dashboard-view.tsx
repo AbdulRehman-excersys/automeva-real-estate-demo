@@ -10,12 +10,13 @@ import { EmptyState, PageHeader, Panel, PanelHeader } from "@/components/ui/pane
 import { Segmented } from "@/components/ui/segmented";
 import { JourneyPanel } from "./journey-panel";
 import { byNewest } from "@/features/leads/activity-timeline";
+import { commissionSummary } from "@/domain/deals";
 import { STATUS_LABEL } from "@/domain/labels";
 import { attentionList, journey } from "@/domain/insights";
 import { dashboardMetrics } from "@/domain/metrics";
 import { useNow } from "@/hooks/use-now";
 import { cn } from "@/lib/cn";
-import { formatDateTime, formatRelative } from "@/lib/format";
+import { formatDateTime, formatMoney, formatRelative } from "@/lib/format";
 import { useDemoStore } from "@/store/demo-store";
 import { BarList } from "./bar-list";
 import { ResponseChart } from "./response-chart";
@@ -33,6 +34,7 @@ export function DashboardView() {
   const m = dashboardMetrics(db, days, now);
 
   const tasks = attentionList(db, now);
+  const money = commissionSummary(db);
 
   const upcoming = db.appointments
     .filter(
@@ -57,6 +59,24 @@ export function DashboardView() {
         days={days}
         medianReply={m.medianResponseMinutes}
       />
+
+      <Panel className="mb-4">
+        <dl className="flex flex-wrap items-center gap-x-10 gap-y-2 px-4 py-3">
+          {(
+            [
+              ["Open deals", String(money.openDeals)],
+              ["Expected commission", formatMoney(money.expected)],
+              ["Received to date", formatMoney(money.received)],
+            ] as const
+          ).map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-muted text-xs">{label}</dt>
+              <dd className="text-lg font-extrabold tabular-nums">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="text-muted px-4 pb-3 text-xs">Sample figures at sample rates</p>
+      </Panel>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel>

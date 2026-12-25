@@ -33,12 +33,21 @@ export function startInquiry(db: Database, ctx: Context): Database {
     ownerId: null,
     qualification: {},
     createdAt: at,
+    smsConsentAt: at,
     firstResponseAt: null,
     lastActivityAt: at,
     nextFollowUpAt: at,
   };
   let next: Database = { ...db, leads: [lead, ...db.leads] };
   next = logActivity(next, id, "inquiry", `Inquiry about ${property.title}`, ctx, lead.name);
+  next = logActivity(
+    next,
+    id,
+    "inquiry",
+    "Agreed to text messages on the website form",
+    ctx,
+    lead.name,
+  );
   next = addMessage(next, id, "lead", DEMO_LEAD.inquiry, ctx);
   next = { ...next, simulation: { leadId: id, step: "intent" } };
 

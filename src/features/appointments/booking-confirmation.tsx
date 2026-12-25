@@ -25,6 +25,7 @@ export function BookingConfirmation({
   const results = [
     "Lead record and owner updated",
     "Added to the activity timeline",
+    ...(property?.listing === "sale" ? ["Signed buyer agreement on file"] : []),
     confirmationOn ? "Confirmation message sent (simulated)" : "Confirmation workflow is off",
   ];
 
