@@ -196,6 +196,10 @@ screen reader, or on physical devices.
 - [x] Deal tracker from offer or application to fee received. Tracking only, no payments.
 - [x] Expected and received commission on the overview; `presenter-notes.md`.
 
+### Phase 9: presenter feedback
+- [x] Buyer agreement before viewings is now an optional setting, off by default.
+- [x] Offer amount, commission percentage and deposit are typed in; default rate in Settings.
+
 ## 23. Acceptance criteria for each phase
 1. Plan covers all 24 sections; no unrelated file touched.
 2. Strict TypeScript builds; shell and primitives render at all widths.

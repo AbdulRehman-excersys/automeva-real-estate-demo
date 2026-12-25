@@ -1,7 +1,14 @@
-import { DEAL_STAGES, type Database, type DealStage, type Lead, type Property } from "./types";
+import {
+  DEAL_STAGES,
+  type Database,
+  type DealStage,
+  type Lead,
+  type Property,
+  type Settings,
+} from "./types";
 
-/** Illustrative only. Real commissions are negotiated per agreement. */
-export const SAMPLE_COMMISSION_RATE = 0.025;
+/** A rental fee defaults to one month's rent. */
+export const RENT_FEE_RATE = 100;
 
 export const DEAL_LABELS: Record<Property["listing"], Record<DealStage, string>> = {
   sale: {
@@ -23,24 +30,24 @@ export const DEAL_LABELS: Record<Property["listing"], Record<DealStage, string>>
 export const nextDealStage = (stage?: DealStage): DealStage | undefined =>
   DEAL_STAGES[stage ? DEAL_STAGES.indexOf(stage) + 1 : 0];
 
-/** Sales earn the sample rate; rentals are assumed to earn one month's rent. */
-export const agencyFee = (property: Property): number =>
-  property.listing === "sale"
-    ? Math.round(property.price * SAMPLE_COMMISSION_RATE)
-    : property.price;
+export const defaultRate = (property: Property, settings: Settings): number =>
+  property.listing === "sale" ? settings.commissionRate : RENT_FEE_RATE;
 
-export const needsAgreement = (lead: Lead, property: Property): boolean =>
-  property.listing === "sale" && !lead.agreementSignedAt;
+export const agencyFee = (amount: number, rate: number): number =>
+  Math.round((amount * rate) / 100);
+
+export const needsAgreement = (lead: Lead, property: Property, settings: Settings): boolean =>
+  settings.requireAgreement && property.listing === "sale" && !lead.agreementSignedAt;
 
 export function commissionSummary(db: Database) {
   const summary = { openDeals: 0, expected: 0, received: 0 };
-  for (const lead of db.leads) {
-    const property = db.properties.find((p) => p.id === lead.propertyId);
-    if (!lead.deal || !property || lead.status === "lost") continue;
-    if (lead.deal.stage === "paid") summary.received += agencyFee(property);
+  for (const { deal, status } of db.leads) {
+    if (!deal || status === "lost") continue;
+    const fee = agencyFee(deal.amount, deal.rate);
+    if (deal.stage === "paid") summary.received += fee;
     else {
       summary.openDeals += 1;
-      summary.expected += agencyFee(property);
+      summary.expected += fee;
     }
   }
   return summary;

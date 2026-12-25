@@ -74,7 +74,15 @@ export interface Lead {
   /** When the written buyer agreement was signed. Not used for renters. */
   agreementSignedAt?: Timestamp;
   /** Present once an offer or rental application is being tracked. */
-  deal?: { stage: DealStage; updatedAt: Timestamp };
+  deal?: {
+    stage: DealStage;
+    /** Offer price, or the monthly rent for a rental. */
+    amount: number;
+    /** Agency percentage of that amount. */
+    rate: number;
+    deposit?: number;
+    updatedAt: Timestamp;
+  };
   id: string;
   name: string;
   email: string;
@@ -168,6 +176,10 @@ export interface Settings {
   assistantName: string;
   assistantSignature: string;
   followUpDays: number;
+  /** Default agency percentage on a sale. Each deal can differ. */
+  commissionRate: number;
+  /** Block sale viewings until a written buyer agreement is recorded. */
+  requireAgreement: boolean;
   notifyQualified: boolean;
   notifyBooked: boolean;
 }

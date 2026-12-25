@@ -32,8 +32,6 @@ describe("booking form", () => {
     const before = useDemoStore.getState().db.appointments.length;
     render(<BookingForm prefill={{ leadId: "lead-005" }} onDone={onDone} />);
     const slot = screen.getAllByRole("radio").find((r) => !r.hasAttribute("disabled"))!;
-    expect(screen.getByRole("button", { name: "Confirm viewing" })).toBeDisabled();
-    await userEvent.click(screen.getByRole("button", { name: "Send and sign (simulated)" }));
     await userEvent.click(slot);
     await userEvent.click(screen.getByRole("button", { name: "Confirm viewing" }));
     expect(await screen.findByText("Viewing confirmed")).toBeVisible();

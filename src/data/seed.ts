@@ -1,4 +1,5 @@
 import { addBusinessDays } from "@/domain/calendar";
+import { defaultRate } from "@/domain/deals";
 import { startOfDay } from "@/domain/metrics";
 import type {
   Activity,
@@ -228,7 +229,15 @@ export function createSeed(now: Date): Database {
       lead.smsConsentAt = lead.createdAt;
     }
     const stage = DEALS[lead.name];
-    if (stage) lead.deal = { stage, updatedAt: lead.lastActivityAt };
+    if (stage) {
+      const amount = property.price;
+      lead.deal = {
+        stage,
+        amount,
+        rate: defaultRate(property, DEFAULT_SETTINGS),
+        updatedAt: lead.lastActivityAt,
+      };
+    }
     const toured =
       ["viewing", "negotiating", "won"].includes(lead.status) ||
       appointments.some((a) => a.leadId === lead.id);

@@ -81,7 +81,7 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
   });
   const lead = db.leads.find((l) => l.id === leadId);
   const property = db.properties.find((p) => p.id === propertyId);
-  const unsigned = Boolean(lead && property && needsAgreement(lead, property));
+  const unsigned = Boolean(lead && property && needsAgreement(lead, property, db.settings));
   const [booked, setBooked] = useState<BookingValues | null>(null);
   const slots = slotsFor(date, agentId, db.appointments, new Date());
   const clearSlot = () => resetField("startsAt");
@@ -139,7 +139,7 @@ export function BookingForm({ prefill, onDone }: { prefill: BookingPrefill; onDo
           ))}
         </Select>
       </Field>
-      {lead && property?.listing === "sale" && (
+      {db.settings.requireAgreement && lead && property?.listing === "sale" && (
         <div
           className={cn(
             "rounded-panel border p-3",

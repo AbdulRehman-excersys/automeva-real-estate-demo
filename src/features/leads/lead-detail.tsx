@@ -88,7 +88,7 @@ export function LeadDetail({ leadId }: { leadId: string }) {
     ],
     ["Financing", q.financing ? "Pre-approved (buyer said)" : "Not known yet"],
     ["Texting", lead.smsConsentAt ? `Agreed, ${formatDate(lead.smsConsentAt)}` : "No consent"],
-    ...(property.listing === "sale"
+    ...(property.listing === "sale" && db.settings.requireAgreement
       ? ([
           [
             "Agreement",
@@ -250,7 +250,7 @@ export function LeadDetail({ leadId }: { leadId: string }) {
         </Panel>
 
         <div className="space-y-4 lg:col-start-2 2xl:col-start-3 2xl:row-start-1">
-          <DealPanel lead={lead} property={property} />
+          <DealPanel key={lead.id} lead={lead} property={property} />
           <QualificationSheet lead={lead} property={property} messages={messages} />
           <MatchingHomes lead={lead} />
           <Panel>

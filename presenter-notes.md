@@ -6,10 +6,10 @@ Everything shown is simulated sample data. Say so at the start.
 
 1. Simulate the inquiry. Point out that the buyer agreed to text messages.
 2. Play Jordan's replies and show the qualification reasons.
-3. **Schedule viewing**: show that it is blocked until the buyer agreement is signed. Click
-   **Send and sign**, pick a time and confirm.
+3. **Schedule viewing**, pick a time and confirm.
 4. Open Jordan's record. Under **Follow-up and viewings**, choose **Wants to make an offer**.
-5. In **Deal and payments**, move through under contract, earnest money, closing and commission.
+5. In **Deal and payments**, type the offer amount and commission percentage, then
+   **Record offer**. Move through under contract, deposit, closing and commission.
 6. Return to the overview and show the commission figures.
 
 ## Likely questions

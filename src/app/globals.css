@@ -133,3 +133,8 @@
 [data-sonner-toast][data-type="error"] [data-icon] {
   color: var(--color-danger);
 }
+
+/* Never show the Next.js dev badge or its error pop-up during a presentation. */
+nextjs-portal {
+  display: none !important;
+}

@@ -5,7 +5,7 @@ import { slotsFor } from "@/domain/scheduling";
 import { bookViewing } from "@/services/appointments";
 import { testRun } from "@/services/automations";
 import { commissionSummary } from "@/domain/deals";
-import { advanceDeal, signAgreement } from "@/services/deals";
+import { advanceDeal, saveOffer } from "@/services/deals";
 import { reply, startInquiry } from "@/services/conversation";
 import { addNote, changeStatus, sendFollowUp } from "@/services/leads";
 import { context, NOW, seed } from "./fixtures";
@@ -18,7 +18,7 @@ const book = (db: Database) => {
     (s) => s.available,
   )!;
   return bookViewing(
-    signAgreement(db, "lead-demo", context()),
+    db,
     {
       leadId: "lead-demo",
       propertyId: "prop-juniper",
@@ -111,8 +111,9 @@ describe("lead actions", () => {
 describe("agreement and deal tracking", () => {
   const ctx = context();
 
-  it("blocks a buyer viewing until the agreement is signed", () => {
-    const db = startInquiry(seed(), context());
+  it("blocks a buyer viewing only when the agreement rule is on", () => {
+    const started = startInquiry(seed(), context());
+    const db = { ...started, settings: { ...started.settings, requireAgreement: true } };
     const input = {
       leadId: "lead-demo",
       propertyId: "prop-juniper",
@@ -124,12 +125,18 @@ describe("agreement and deal tracking", () => {
   });
 
   it("walks a deal from offer to commission and then stops", () => {
-    let db = signAgreement(startInquiry(seed(), context()), "lead-demo", ctx);
-    for (let i = 0; i < 5; i++) db = advanceDeal(db, "lead-demo", ctx);
+    let db = saveOffer(
+      startInquiry(seed(), context()),
+      "lead-demo",
+      { amount: 650_000, rate: 3 },
+      ctx,
+    );
+    for (let i = 0; i < 4; i++) db = advanceDeal(db, "lead-demo", ctx, 6_500);
+    expect(demoLead(db).deal?.deposit).toBe(6_500);
     expect(demoLead(db).deal?.stage).toBe("paid");
     expect(demoLead(db).status).toBe("won");
     expect(db.properties.find((p) => p.id === "prop-juniper")?.status).toBe("sold");
     expect(advanceDeal(db, "lead-demo", ctx)).toBe(db);
-    expect(commissionSummary(db).received).toBeGreaterThan(commissionSummary(seed()).received);
+    expect(commissionSummary(db).received).toBe(commissionSummary(seed()).received + 19_500);
   });
 });

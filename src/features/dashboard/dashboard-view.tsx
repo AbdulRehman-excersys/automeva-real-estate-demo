@@ -75,7 +75,7 @@ export function DashboardView() {
             </div>
           ))}
         </dl>
-        <p className="text-muted px-4 pb-3 text-xs">Sample figures at sample rates</p>
+        <p className="text-muted px-4 pb-3 text-xs">Sample figures</p>
       </Panel>
 
       <div className="grid gap-4 lg:grid-cols-3">

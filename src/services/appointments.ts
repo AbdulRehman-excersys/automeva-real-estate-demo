@@ -29,7 +29,7 @@ export function bookViewing(db: Database, input: BookingInput, ctx: Context): Da
   const property = findProperty(db, input.propertyId);
   const agent = findAgent(db, input.agentId);
   if (!agent) throw new Error("Choose an agent.");
-  if (needsAgreement(lead, property)) {
+  if (needsAgreement(lead, property, db.settings)) {
     throw new Error("The written buyer agreement must be signed before a viewing.");
   }
   const slot = slotsFor(

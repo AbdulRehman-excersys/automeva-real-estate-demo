@@ -17,7 +17,7 @@ const HINTS: Record<string, string> = {
   details: "Choose Jordan's replies and watch each answer get captured.",
   qualified: "Qualification follows clear rules, and every verdict shows its reasons.",
   invite: "Only qualified buyers are invited, so agents spend time where it counts.",
-  book: "The buyer signs the agreement first, then the agent picks a free slot.",
+  book: "An agent picks a free slot. Taken and past times cannot be booked.",
   status: "Status, owner and follow-up updated without extra data entry.",
   timeline: "Every step is on record for whoever picks up the lead next.",
   dashboard: "The manager sees the new viewing in the overview.",

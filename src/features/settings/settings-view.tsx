@@ -29,6 +29,10 @@ const schema = z.object({
     .min(2, "Enter a sign-off.")
     .max(80, "Use 80 characters or fewer."),
   followUpDays: z.number().int().min(1).max(14),
+  commissionRate: z
+    .number({ error: "Enter a percentage." })
+    .min(0, "Use 0 or more.")
+    .max(100, "Use 100 or less."),
 });
 
 export function SettingsView() {
@@ -85,6 +89,19 @@ export function SettingsView() {
                   </option>
                 ))}
               </Select>
+            </Field>
+            <Field
+              label="Default sales commission (%)"
+              error={errors.commissionRate?.message}
+              hint="Pre-fills new offers. You can change it on each deal."
+            >
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                step="any"
+                {...register("commissionRate", { valueAsNumber: true })}
+              />
             </Field>
             <Button type="submit" variant="primary" disabled={!isDirty}>
               Save settings
@@ -143,6 +160,22 @@ export function SettingsView() {
                 </li>
               ))}
             </ul>
+          </Panel>
+          <Panel>
+            <PanelHeader title="Viewing rules" />
+            <div className="flex items-center justify-between gap-3 px-4 py-3">
+              <span>
+                Require a signed buyer agreement before a sale viewing
+                <span className="text-muted block text-[13px]">
+                  Many US agencies need this. Off by default in this demo.
+                </span>
+              </span>
+              <Switch
+                label="Require a signed buyer agreement before a sale viewing"
+                checked={db.settings.requireAgreement}
+                onCheckedChange={(on) => updateSettings({ requireAgreement: on })}
+              />
+            </div>
           </Panel>
           <Panel>
             <PanelHeader title="Workflow preferences" />

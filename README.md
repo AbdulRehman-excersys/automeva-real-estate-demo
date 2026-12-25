@@ -39,7 +39,7 @@ Before recording: use a 1366×768 or larger window, open the account menu → **
 2. **Overview**: the journey from inquiry to viewing, then "Needs your attention".
 3. **Simulate new inquiry**. Jordan Ellis asks about Juniper Court and the assistant's reply arrives.
 4. Click Jordan's replies (or **Auto-play**). The stage tracker and **Qualification** panel fill in.
-5. **Schedule viewing** → **Send and sign (simulated)** → pick a time → **Confirm viewing**. The confirmation lists what was updated.
+5. **Schedule viewing** → pick a time → **Confirm viewing**. The confirmation lists what was updated.
 6. **View lead record**, then **Show the overview** from the guide bar.
 
 After booking, open the lead: **Other homes within budget** and **After the viewing, how did it go?**

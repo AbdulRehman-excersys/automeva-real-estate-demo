@@ -198,6 +198,8 @@ export const DEFAULT_SETTINGS: Settings = {
   assistantName: "Ava",
   assistantSignature: "The Northgate & Vale team",
   followUpDays: 2,
+  commissionRate: 2.5,
+  requireAgreement: false,
   notifyQualified: true,
   notifyBooked: true,
 };
